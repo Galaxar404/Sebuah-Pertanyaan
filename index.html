@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Choice</title>
+    <style>
+        /* Mengatur tampilan dasar ala Matrix/Terminal */
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Styling Teks dengan efek Glow */
+        #typing-text {
+            color: #00ff41; /* Warna hijau khas terminal */
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+            line-height: 1.5;
+        }
+
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            margin-right: 12px;
+        }
+
+        /* Kelas untuk memicu animasi masuk */
+        .word.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dekorasi tambahan: Cursor berkedip */
+        .cursor {
+            display: inline-block;
+            width: 15px;
+            height: 40px;
+            background-color: #00ff41;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="typing-text"></div>
+        <div class="cursor"></div>
+    </div>
+
+    <script>
+        const textString = "Lu mau belajar programming kah, atau Cyber Security seperti Hacking?";
+        const container = document.getElementById('typing-text');
+        
+        // Pecah teks menjadi array kata
+        const words = textString.split(" ");
+
+        // Masukkan kata ke dalam HTML dalam bentuk span (supaya bisa dianimasi satu-satu)
+        words.forEach(word => {
+            const span = document.createElement('span');
+            span.textContent = word;
+            span.className = 'word';
+            container.appendChild(span);
+        });
+
+        const spanList = document.querySelectorAll('.word');
+        let index = 0;
+
+        // Fungsi untuk memunculkan kata satu per satu
+        function showWord() {
+            if (index < spanList.length) {
+                spanList[index].classList.add('visible');
+                index++;
+                // Atur kecepatan munculnya kata di sini (misal: 400ms)
+                setTimeout(showWord, 400);
+            }
+        }
+
+        // Mulai animasi setelah jeda singkat
+        setTimeout(showWord, 500);
+    </script>
+
+</body>
+  </html>
+  
